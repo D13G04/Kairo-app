@@ -1,81 +1,81 @@
 # Kairo
 
-Une app de concentration qui mesure le temps réellement travaillé, interruptions comprises.
+A focus app that measures the time you actually spend working, interruptions included.
 
-**[Voir Kairo sur l'App Store](https://apps.apple.com/ch/app/kairo-pomodoro-focus/id6756648791)** · iPhone et iPad, iOS 18 ou plus récent · français et anglais
+**[Get Kairo on the App Store](https://apps.apple.com/ch/app/kairo-pomodoro-focus/id6756648791)** · iPhone and iPad, iOS 18 or later · English and French
 
 <p>
-  <img src="captures/minuteur.png" width="230" alt="Minuteur de 45 minutes prêt à démarrer">
-  <img src="captures/sessions.png" width="230" alt="Liste des sessions de la journée, séparées par les pauses">
-  <img src="captures/statistiques.png" width="230" alt="Statistiques de la semaine : temps total, cycles, moyenne par jour et interruptions">
+  <img src="screenshots/timer.png" width="230" alt="45-minute timer, ready to start">
+  <img src="screenshots/sessions.png" width="230" alt="List of the day's sessions, separated by breaks">
+  <img src="screenshots/statistics.png" width="230" alt="Weekly statistics: total time, cycles, daily average and interruptions">
 </p>
 
-## Pourquoi
+## Why
 
-Beaucoup d'apps de productivité donnent l'impression d'avancer. On surestime son travail, on oublie les interruptions, et on confond le temps passé à la bibliothèque avec le temps de travail.
+Many productivity apps make you feel productive. You overestimate your work, forget the interruptions, and confuse time at the library with time spent working.
 
-Kairo enregistre ce qui s'est vraiment passé. Une session mise en pause compte comme interrompue, et les statistiques le montrent. Il n'y a ni points ni séries à maintenir : c'est un outil, pas un jeu.
+Kairo records what really happened. A session you pause counts as interrupted, and the statistics show it. There are no points and no streaks to keep up: it is a tool, not a game.
 
-## Ce que fait l'app
+## What it does
 
-- **Minuteur** avec sessions, pauses et cycles réglables
-- **Catégories** pour répartir son temps par matière ou par projet
-- **Statistiques** par jour, semaine et mois, comparées à la période précédente
-- **Blocage d'apps et de sites** pendant les sessions de travail
-- **Widget et activité en direct** sur l'écran verrouillé
-- **Synchronisation** du minuteur entre appareils par iCloud
-- **Sons d'ambiance** pour se concentrer
+- **Timer** with adjustable sessions, breaks and cycles
+- **Categories** to split your time by subject or project
+- **Statistics** by day, week and month, compared with the previous period
+- **App and website blocking** during work sessions
+- **Widget and Live Activity** on the Lock Screen
+- **Timer sync** across devices through iCloud
+- **Background sounds** to help you focus
 
-L'app est gratuite, avec une version Pro. Une version macOS native existe dans le code, mais elle n'est pas publiée sur l'App Store.
+The app is free, with a Pro version. The codebase also includes a native macOS version, which is not published on the App Store.
 
-## Comment c'est fait
+## How it is built
 
-Environ 14 800 lignes de Swift, sans bibliothèque externe.
+About 14,800 lines of Swift, with no third-party libraries.
 
-| Besoin | Technologie |
+| Need | Technology |
 |---|---|
-| Interface iOS et macOS | SwiftUI, AppKit pour les fenêtres sur Mac |
-| Données | SwiftData, synchronisé avec iCloud |
-| Minuteur partagé entre appareils | CloudKit et notifications silencieuses |
-| Blocage d'apps | FamilyControls et ManagedSettings |
-| Widget et activité en direct | WidgetKit, ActivityKit, App Intents |
-| Graphiques | Swift Charts |
-| Achats | StoreKit |
+| iOS and macOS interface | SwiftUI, with AppKit for Mac windows |
+| Data | SwiftData, synced with iCloud |
+| Timer shared across devices | CloudKit and silent notifications |
+| App blocking | FamilyControls and ManagedSettings |
+| Widget and Live Activity | WidgetKit, ActivityKit, App Intents |
+| Charts | Swift Charts |
+| Purchases | StoreKit |
 
-Quelques choix de conception :
+Some design choices:
 
-- **Le temps est calculé à partir de dates, pas en comptant les secondes.** Le minuteur reste juste même si iOS met l'app en veille.
-- **Les statistiques sont calculées dans un `actor` séparé**, pour ne pas bloquer l'interface.
-- **Si la base de données ne s'ouvre pas**, l'app démarre quand même, prévient que rien ne sera enregistré et propose de contacter le support.
-- **iOS et macOS partagent le même cœur** : données, minuteur et statistiques. Seule l'interface change.
+- **Time is computed from dates, not by counting seconds.** The timer stays accurate even when iOS suspends the app.
+- **Statistics are computed in a separate `actor`**, so they do not block the interface.
+- **If the database fails to open**, the app still launches, warns that nothing will be saved and offers to contact support.
+- **iOS and macOS share the same core**: data, timer and statistics. Only the interface changes.
 
-## Extraits de code
+## Code samples
 
-L'app étant en ligne, son code complet reste privé. Voici quatre fichiers tirés du projet, sans leurs dépendances : ils se lisent, mais ne se compilent pas seuls.
+Since the app is live, its full source code stays private. Here are four files taken from the project, without their dependencies: they are meant to be read and do not compile on their own.
 
-| Fichier | Ce qu'il montre |
+| File | What it shows |
 |---|---|
-| [TimerEngine.swift](extraits/TimerEngine.swift) | Le cœur du minuteur : départ, pause, reprise et restauration |
-| [SessionManager.swift](extraits/SessionManager.swift) | L'enregistrement des sessions, les interruptions et la reprise après un redémarrage |
-| [StatsComputationService.swift](extraits/StatsComputationService.swift) | Le calcul des statistiques par jour, semaine et mois |
-| [LiveActivityController.swift](extraits/LiveActivityController.swift) | L'activité en direct sur l'écran verrouillé |
+| [TimerEngine.swift](code-samples/TimerEngine.swift) | The core of the timer: start, pause, resume and restore |
+| [SessionManager.swift](code-samples/SessionManager.swift) | Saving sessions, tracking interruptions and recovering after a restart |
+| [StatsComputationService.swift](code-samples/StatsComputationService.swift) | Computing daily, weekly and monthly statistics |
+| [LiveActivityController.swift](code-samples/LiveActivityController.swift) | The Live Activity on the Lock Screen |
 
-Les en-têtes et le code désactivé ont été retirés. Le reste est inchangé.
+File headers and disabled code were removed. Everything else is unchanged, including some comments in French.
 
-## Rôle de l'IA
+## Use of AI
 
-J'ai écrit l'essentiel du code moi-même. J'ai utilisé l'IA en appui, pour des questions, du débogage et certaines parties, sans agent de code.
+I wrote most of the code myself. I used AI as support for questions, debugging and some parts of the code, without a coding agent.
 
-## État du projet
+## Project status
 
-Projet personnel mené de juin 2025 à mars 2026. L'app reste disponible, mais je n'y ajoute plus de fonctions.
+Personal project, built from June 2025 to March 2026. The app is still available, but I no longer add features.
 
-Avec le recul, j'ajouterais des tests automatisés, surtout pour le minuteur et les statistiques. Le projet n'en a pas.
+Looking back, I would add automated tests, especially for the timer and the statistics. The project has none.
 
-## Crédits
+## Credits
 
-Sons d'ambiance : [LaSonothèque](https://lasonotheque.org).
+Background sounds: [LaSonothèque](https://lasonotheque.org).
 
-## Droits
+## Rights
 
-Code et images : tous droits réservés. Les extraits sont publiés pour être lus, pas réutilisés.
+Code and images: all rights reserved. The samples are published to be read, not reused.
